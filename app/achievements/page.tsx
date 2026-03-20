@@ -1,0 +1,163 @@
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
+import { createServerSupabase } from "@/lib/supabase-server";
+
+type Team = {
+  id: number;
+  name: string;
+  slug: string;
+};
+
+type Achievement = {
+  id: number;
+  team_slug: string;
+  title: string;
+  event: string | null;
+  placement: string | null;
+  achievement_date: string | null;
+};
+
+function formatDate(dateString: string | null) {
+  if (!dateString) return "-";
+
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return dateString;
+
+  return date.toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function getPlacementStyle(placement: string | null) {
+  const text = (placement || "").toLowerCase();
+  const numberMatch = text.match(/\d+/);
+  const placementNumber = numberMatch ? parseInt(numberMatch[0], 10) : null;
+
+  let icon = "⭐";
+  let color = "text-white/60";
+
+  if (placementNumber === 1) {
+    icon = "🏆";
+    color = "text-yellow-400";
+  } else if (placementNumber === 2) {
+    icon = "🥈";
+    color = "text-gray-300";
+  } else if (placementNumber === 3) {
+    icon = "🥉";
+    color = "text-amber-500";
+  } else if (placementNumber && placementNumber >= 4 && placementNumber <= 15) {
+    icon = "⭐";
+    color = "text-blue-400";
+  } else if (placementNumber && placementNumber >= 16) {
+    icon = "🏅";
+    color = "text-white/50";
+  }
+
+  return { icon, color };
+}
+
+export default async function AchievementsPage() {
+  const supabase = await createServerSupabase();
+
+  const { data: achievementsData, error: achievementsError } = await supabase
+    .from("achievements")
+    .select("*");
+
+  const { data: teamsData, error: teamsError } = await supabase
+    .from("teams")
+    .select("id, name, slug");
+
+  const achievements = (achievementsData ?? []) as Achievement[];
+  const teams = (teamsData ?? []) as Team[];
+
+  const sortedAchievements = [...achievements].sort((a, b) => {
+    const dateA = a.achievement_date ? new Date(a.achievement_date).getTime() : 0;
+    const dateB = b.achievement_date ? new Date(b.achievement_date).getTime() : 0;
+    return dateB - dateA;
+  });
+
+  return (
+    <main className="min-h-screen bg-[#0A0B0C] text-[#F5F5F5]">
+      <Navbar />
+
+      <section className="border-b border-white/10 px-6 py-16 lg:px-12">
+        <div className="mx-auto max-w-7xl text-center">
+          <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D5182A]">
+            results
+          </p>
+          <h1 className="text-4xl font-black uppercase sm:text-6xl">
+            all achievements
+          </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-white/65">
+            explore all lunaris esports achievements across every team, sorted
+            from newest to oldest.
+          </p>
+
+          {achievementsError ? (
+            <p className="mt-4 text-red-500">
+              achievements error: {achievementsError.message}
+            </p>
+          ) : null}
+
+          {teamsError ? (
+            <p className="mt-2 text-red-500">
+              teams error: {teamsError.message}
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="px-6 py-16 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex items-end justify-between">
+            <h2 className="text-3xl font-black uppercase">achievement history</h2>
+            <p className="text-sm uppercase tracking-[0.2em] text-white/45">
+              {sortedAchievements.length} results
+            </p>
+          </div>
+
+          <div className="space-y-1">
+            {sortedAchievements.length ? (
+              sortedAchievements.map((item) => {
+                const team = teams.find((t) => t.slug === item.team_slug);
+                const { icon, color } = getPlacementStyle(item.placement);
+
+                return (
+                  <div
+                    key={item.id}
+                    className="grid items-center border-b border-white/10 py-6 transition duration-300 hover:bg-white/[0.02] md:grid-cols-[160px_140px_180px_180px_1fr]"
+                  >
+                    <div className="text-sm text-white/50">
+                      {formatDate(item.achievement_date)}
+                    </div>
+
+                    <div className={`flex items-center gap-3 font-bold uppercase ${color}`}>
+                      <span className="text-xl">{icon}</span>
+                      <span>{item.placement || "-"}</span>
+                    </div>
+
+                    <div className="text-sm font-semibold uppercase text-[#D5182A]">
+                      {item.title}
+                    </div>
+
+                    <div className="font-bold text-white">
+                      {item.event || "-"}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="py-10 text-center text-white/50">
+                no achievements added yet
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
