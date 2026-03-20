@@ -45,7 +45,7 @@ export default async function CreatorsPage() {
             content creators
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-white/65">
-            discover the creators, streamers and media personalities growing the
+            Discover the creators, streamers and media personalities growing the
             lunaris brand.
           </p>
         </div>

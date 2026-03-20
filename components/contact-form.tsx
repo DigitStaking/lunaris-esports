@@ -82,8 +82,8 @@ export default function ContactForm() {
       </h2>
 
       <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
-        Use The Form Below To Share Your Inquiry. For Fastest Response On
-        Partnerships And Business Opportunities, Email Us Directly.
+        Use the form below to share your inquiry. For fastest response on
+        Partnerships and Business Opportunities, Email Us Directly.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
@@ -179,8 +179,8 @@ export default function ContactForm() {
               className="mt-1"
             />
             <span>
-              By Sending This Form, You Agree With The Storage And Handling Of
-              Your Information For Contact Purposes.
+              By sending this form, you agree with the storage and handling of
+              your information for contact purposes.
             </span>
           </label>
         </div>

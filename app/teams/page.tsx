@@ -69,7 +69,7 @@ export default async function TeamsPage() {
             meet our squads
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-white/65">
-            explore our competitive rosters and discover the players behind
+            Explore our competitive rosters and discover the players behind
             lunaris esports.
           </p>
         </div>
@@ -101,16 +101,6 @@ export default async function TeamsPage() {
                     />
 
                     <div className="absolute inset-0 bg-black/35 transition duration-300 group-hover:bg-black/60" />
-
-                    <div className="absolute left-1/2 top-6 z-20 -translate-x-1/2 transition-all duration-300 group-hover:top-3">
-                      <Image
-                        src="/images/logo/lunaris-logo.png"
-                        alt="Lunaris logo"
-                        width={64}
-                        height={64}
-                        className="object-contain opacity-95"
-                      />
-                    </div>
 
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
                       <div className="transition-all duration-300 group-hover:-translate-y-6">
