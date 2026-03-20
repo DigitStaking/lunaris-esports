@@ -15,24 +15,29 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Lunaris Esports | Competitive Gaming Team",
   description:
-    "Lunaris Esports is a competitive esports organization competing in Valorant, Free Fire, eFootball, and FC. Discover our teams, tournaments, and achievements.",
-  icons: {
-    icon: "/favicon.ico",
-  },
+    "Official website of Lunaris Esports. Discover our teams, matches, creators, and achievements.",
   openGraph: {
     title: "Lunaris Esports",
     description:
-      "Official website of Lunaris Esports. Competitive gaming teams, tournaments, creators, and achievements.",
+      "Official website of Lunaris Esports. Discover our teams, matches, creators, and achievements.",
     url: "https://lunarisesports.com",
     siteName: "Lunaris Esports",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
+        alt: "Lunaris Esports",
       },
     ],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lunaris Esports",
+    description:
+      "Official website of Lunaris Esports. Discover our teams, matches, creators, and achievements.",
+    images: ["/opengraph-image"],
   },
 };
 
