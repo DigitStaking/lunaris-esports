@@ -29,3 +29,11 @@ a {
   text-decoration: none;
   color: inherit;
 }
+@keyframes partners-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}

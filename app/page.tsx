@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AddToCalendarButton from "@/components/add-to-calendar-button";
 import {
   Facebook,
   Instagram,
@@ -553,62 +554,81 @@ export default async function HomePage() {
 
             <div className="space-y-4">
               {upcomingMatches.map((match) => {
-                const team = teams.find((t) => t.slug === match.team_slug);
-                const isSingleMatch = Boolean(match.opponent);
+  const team = teams.find((t) => t.slug === match.team_slug);
+  const teamName = team?.name || match.team_slug || "Lunaris";
+  const isSingleMatch = Boolean(match.opponent);
 
-                return (
-                  <div
-                    key={match.id}
-                    className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#D5182A]/40 hover:bg-white/[0.05] hover:shadow-[0_0_28px_rgba(213,24,42,0.10)] sm:p-6"
-                  >
-                    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[180px_180px_1fr] lg:items-center">
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.2em] text-white/35">
-                          Date
-                        </p>
-                        <p className="mt-2 text-sm font-medium text-white/80">
-                          {formatDate(match.match_date)}
-                        </p>
-                      </div>
+  return (
+    <div
+      key={match.id}
+      className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#D5182A]/40 hover:bg-white/[0.05] hover:shadow-[0_0_28px_rgba(213,24,42,0.10)] sm:p-6"
+    >
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[180px_180px_1fr] lg:items-center">
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-white/35">
+            Date
+          </p>
+          <p className="mt-2 text-sm font-medium text-white/80">
+            {formatDate(match.match_date)}
+          </p>
+        </div>
 
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.2em] text-white/35">
-                          Team
-                        </p>
-                        <p className="mt-2 text-sm font-black uppercase text-[#D5182A]">
-                          {team?.name || match.team_slug}
-                        </p>
-                      </div>
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-white/35">
+            Team
+          </p>
+          <p className="mt-2 text-sm font-black uppercase text-[#D5182A]">
+            {teamName}
+          </p>
+        </div>
 
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.2em] text-white/35">
-                          Tournament
-                        </p>
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-white/35">
+            Tournament
+          </p>
 
-                        {isSingleMatch ? (
-                          <>
-                            <p className="mt-2 text-lg font-black uppercase text-white transition duration-300 group-hover:translate-x-1">
-                              Vs {match.opponent}
-                            </p>
+          {isSingleMatch ? (
+            <>
+              <p className="mt-2 text-lg font-black uppercase text-white transition duration-300 group-hover:translate-x-1">
+                Vs {match.opponent}
+              </p>
 
-                            <div className="mt-3 flex flex-wrap gap-2">
-                              {match.event ? (
-                                <span className="rounded-full border border-[#D5182A]/30 bg-[#D5182A]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#ff6675]">
-                                  {match.event}
-                                </span>
-                              ) : null}
-                            </div>
-                          </>
-                        ) : (
-                          <p className="mt-2 text-lg font-black uppercase text-white transition duration-300 group-hover:translate-x-1">
-                            {match.event || "-"}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {match.event ? (
+                  <span className="rounded-full border border-[#D5182A]/30 bg-[#D5182A]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#ff6675]">
+                    {match.event}
+                  </span>
+                ) : null}
+
+                <AddToCalendarButton
+                  title={`${teamName} vs ${match.opponent || "match"}`}
+                  date={match.match_date}
+                  description={`Upcoming match for ${teamName}${match.event ? ` at ${match.event}` : ""}.`}
+                  location={match.event || ""}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-lg font-black uppercase text-white transition duration-300 group-hover:translate-x-1">
+                {match.event || "-"}
+              </p>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <AddToCalendarButton
+                  title={`${teamName} - ${match.event || "upcoming match"}`}
+                  date={match.match_date}
+                  description={`Upcoming match for ${teamName}.`}
+                  location={match.event || ""}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+})}
             </div>
           </div>
         </section>

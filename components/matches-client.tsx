@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AddToCalendarButton from "@/components/add-to-calendar-button";
 
 type Team = {
   id: number;
@@ -94,7 +95,7 @@ export default function MatchesClient({
             watch our matches
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-white/65">
-            follow lunaris through upcoming tournaments, scheduled matches, and
+            Follow lunaris through upcoming tournaments, scheduled matches, and
             past results.
           </p>
         </div>
@@ -136,6 +137,7 @@ export default function MatchesClient({
             {visibleMatches.length ? (
               visibleMatches.map((item) => {
                 const team = teams.find((t) => t.slug === item.team_slug);
+                const teamName = team?.name || item.team_slug || "Lunaris";
                 const isSingleMatch = Boolean(item.opponent);
 
                 return (
@@ -158,7 +160,7 @@ export default function MatchesClient({
                           team
                         </p>
                         <p className="mt-2 text-sm font-black uppercase text-[#D5182A]">
-                          {team?.name || item.team_slug}
+                          {teamName}
                         </p>
                       </div>
 
@@ -178,6 +180,15 @@ export default function MatchesClient({
                                 <span className="rounded-full border border-[#D5182A]/30 bg-[#D5182A]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#ff5a6b]">
                                   {item.event}
                                 </span>
+                              ) : null}
+
+                              {tab === "upcoming" ? (
+                                <AddToCalendarButton
+                                  title={`${teamName} vs ${item.opponent || "match"}`}
+                                  date={item.match_date}
+                                  description={`Upcoming match for ${teamName}${item.event ? ` at ${item.event}` : ""}.`}
+                                  location={item.event || ""}
+                                />
                               ) : null}
 
                               {tab === "past" && item.score ? (
@@ -210,6 +221,15 @@ export default function MatchesClient({
                             </p>
 
                             <div className="mt-3 flex flex-wrap items-center gap-2">
+                              {tab === "upcoming" ? (
+                                <AddToCalendarButton
+                                  title={`${teamName} - ${item.event || "upcoming match"}`}
+                                  date={item.match_date}
+                                  description={`Upcoming match for ${teamName}.`}
+                                  location={item.event || ""}
+                                />
+                              ) : null}
+
                               {tab === "past" && item.result ? (
                                 <span
                                   className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] ${getResultBadge(

@@ -91,7 +91,7 @@ export default async function AchievementsPage() {
             all achievements
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-white/65">
-            explore all lunaris esports achievements across every team, sorted
+            Explore all lunaris esports achievements across every team, sorted
             from newest to oldest.
           </p>
 
