@@ -211,8 +211,8 @@ export default async function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-              Real Tournaments. Real Players. Real Competitive Presence. Discover The
-              Teams, Results, And Community Behind Lunaris Esports.
+              Real Tournaments. Real Players. Real Competitive Presence. Discover the
+              teams, results and community behind Lunaris Esports.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -336,21 +336,7 @@ export default async function HomePage() {
                   </div>
 
                   <div className="absolute inset-x-0 bottom-0 z-20 p-5">
-                    <div className="mb-3 flex h-10 items-center">
-                      {game?.logo ? (
-                        <Image
-                          src={game.logo}
-                          alt={game.name}
-                          width={120}
-                          height={40}
-                          className="h-8 w-auto object-contain brightness-0 invert"
-                        />
-                      ) : (
-                        <p className="text-xs uppercase tracking-[0.2em] text-[#ff6675]">
-                          {team.game}
-                        </p>
-                      )}
-                    </div>
+                    
 
                     <h3 className="text-2xl font-black uppercase text-white">
                       {team.name}
