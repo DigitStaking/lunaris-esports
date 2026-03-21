@@ -2,6 +2,43 @@ import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
+const logos = [
+  {
+    title: "logo",
+    file: "/images/logo/lunaris-logo.png",
+    bgClass: "bg-black/40",
+  },
+  {
+    title: "lunaris full",
+    file: "/images/logo/lunaris-full.png",
+    bgClass: "bg-black/40",
+  },
+  {
+    title: "lunaris black",
+    file: "/images/logo/lunaris-black.png",
+    bgClass: "bg-white",
+  },
+];
+
+function DownloadIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 3v11" />
+      <path d="M8 10l4 4 4-4" />
+      <path d="M4 21h16" />
+    </svg>
+  );
+}
+
 export default function BrandPage() {
   return (
     <main className="min-h-screen bg-[#0A0B0C] text-[#F5F5F5]">
@@ -29,19 +66,59 @@ export default function BrandPage() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="border border-white/10 bg-white/[0.03] p-8">
-              <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D5182A]">
-                logo
-              </p>
-              <div className="flex min-h-[260px] items-center justify-center border border-white/10 bg-black/40 p-8">
-                <Image
-                  src="/images/logo/lunaris-logo.png"
-                  alt="Lunaris logo"
-                  width={260}
-                  height={260}
-                  className="h-auto w-[180px] object-contain sm:w-[220px]"
-                />
-              </div>
-            </div>
+  <p className="mb-6 text-sm uppercase tracking-[0.3em] text-[#D5182A]">
+    logos
+  </p>
+
+  <div className="grid gap-6 sm:grid-cols-3">
+
+    <a
+      href="/images/logo/lunaris-logo.png"
+      target="_blank"
+      rel="noreferrer"
+      className="flex h-[180px] items-center justify-center border border-white/10 bg-black/40 transition hover:border-[#D5182A]/40"
+    >
+      <Image
+        src="/images/logo/lunaris-logo.png"
+        alt="lunaris logo"
+        width={260}
+        height={160}
+        className="max-h-[150px] w-auto object-contain"
+      />
+    </a>
+
+    <a
+      href="/images/logo/lunaris-full.png"
+      target="_blank"
+      rel="noreferrer"
+      className="flex h-[180px] items-center justify-center border border-white/10 bg-black/40 transition hover:border-[#D5182A]/40"
+    >
+      <Image
+        src="/images/logo/lunaris-full.png"
+        alt="lunaris full"
+        width={260}
+        height={160}
+        className="max-h-[150px] w-auto object-contain"
+      />
+    </a>
+
+    <a
+      href="/images/logo/lunaris-black.png"
+      target="_blank"
+      rel="noreferrer"
+      className="flex h-[180px] items-center justify-center border border-white/10 bg-white transition hover:border-[#D5182A]/40"
+    >
+      <Image
+        src="/images/logo/lunaris-black.png"
+        alt="lunaris black"
+        width={260}
+        height={160}
+        className="max-h-[150px] w-auto object-contain"
+      />
+    </a>
+
+  </div>
+</div>
 
             <div className="space-y-6">
               <div className="border border-white/10 bg-white/[0.03] p-6">
