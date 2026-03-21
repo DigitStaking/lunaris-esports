@@ -37,6 +37,11 @@ const adminSections = [
     href: "/admin/partners",
     description: "Manage partners and brand logos",
   },
+  {
+  title: "Stats",
+  href: "/admin/stats",
+  description: "Manage website numbers and counters",
+},
 ];
 
 export default function AdminDashboardPage() {

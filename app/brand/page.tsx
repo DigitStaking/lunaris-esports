@@ -18,7 +18,7 @@ export default function BrandPage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-white/70 sm:text-lg">
-            these guidelines explain how to use the lunaris name, logo, colors,
+            These guidelines explain how to use the lunaris name, logo, colors,
             and brand presentation consistently across social media, content,
             partnerships, and public communication.
           </p>
@@ -47,7 +47,7 @@ export default function BrandPage() {
               <div className="border border-white/10 bg-white/[0.03] p-6">
                 <h2 className="text-2xl font-black uppercase">logo usage</h2>
                 <p className="mt-4 text-sm leading-7 text-white/70">
-                  always keep the logo clear, sharp, and properly spaced. do not
+                  Always keep the logo clear, sharp, and properly spaced. do not
                   stretch, distort, rotate, or change the proportions of the
                   lunaris mark.
                 </p>
@@ -74,7 +74,7 @@ export default function BrandPage() {
 
                   <div className="border border-white/10 p-4">
                     <div className="h-16 bg-[#F5F5F5]" />
-                    <p className="mt-3 text-xs font-bold uppercase tracking-[0.15em] text-black">
+                    <p className="mt-3 text-xs font-bold uppercase tracking-[0.15em]">
                       white
                     </p>
                     <p className="mt-1 text-sm text-white/65">#F5F5F5</p>
@@ -88,27 +88,27 @@ export default function BrandPage() {
             <div className="border border-white/10 bg-white/[0.03] p-6">
               <h3 className="text-2xl font-black uppercase">do</h3>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-white/70">
-                <li>use high-quality logo files</li>
-                <li>keep red, black, and white consistent</li>
-                <li>maintain clear spacing around the logo</li>
-                <li>use clean and bold visual layouts</li>
+                <li>Use high quality logo files</li>
+                <li>Keep red, black, and white consistent</li>
+                <li>Maintain clear spacing around the logo</li>
+                <li>Use clean and bold visual layouts</li>
               </ul>
             </div>
 
             <div className="border border-white/10 bg-white/[0.03] p-6">
               <h3 className="text-2xl font-black uppercase">don&apos;t</h3>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-white/70">
-                <li>do not stretch or squash the logo</li>
-                <li>do not apply random colors</li>
-                <li>do not place the logo on busy unreadable backgrounds</li>
-                <li>do not use low-resolution versions</li>
+                <li>Do not stretch or squash the logo</li>
+                <li>Do not apply random colors</li>
+                <li>Do not place the logo on busy unreadable backgrounds</li>
+                <li>Do not use low resolution versions</li>
               </ul>
             </div>
 
             <div className="border border-white/10 bg-white/[0.03] p-6">
               <h3 className="text-2xl font-black uppercase">tone</h3>
               <p className="mt-4 text-sm leading-7 text-white/70">
-                lunaris communication should feel competitive, modern, bold, and
+                Lunaris communication should feel competitive, modern, bold, and
                 confident. visuals and messaging should stay clean, strong, and
                 premium.
               </p>

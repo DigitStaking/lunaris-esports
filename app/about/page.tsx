@@ -50,11 +50,16 @@ const coreTeam = [
   },
 ];
 
-const totalEventsOrganized = 23;
-const totalPlayersAcrossEvents = 1514;
-const totalInstagramFollowers = "32K+";
-const totalDiscordMembers = "3.3K+";
-const totalMonthlyViews = "4M+";
+type Partner = {
+  id: number;
+  name: string;
+  logo: string | null;
+  website: string | null;
+};
+
+function repeatedPartners(partners: Partner[], times = 2) {
+  return Array.from({ length: times }).flatMap(() => partners);
+}
 
 export default async function AboutPage() {
   const supabase = await createServerSupabase();
@@ -64,10 +69,25 @@ export default async function AboutPage() {
     .select("id");
 
   const { data: teamsData } = await supabase.from("teams").select("id");
+  const { data: statsData } = await supabase
+  .from("site_stats")
+  .select("*")
+  .limit(1)
+  .single();
+  const { data: partnersData } = await supabase
+    .from("partners")
+    .select("*")
+    .order("id", { ascending: true });
 
   const totalAchievements = achievementsData?.length ?? 0;
   const totalTeams = teamsData?.length ?? 0;
-
+  const partners = (partnersData ?? []) as Partner[];
+  const marqueePartners = repeatedPartners(partners, 3);
+  const totalEventsOrganized = statsData?.total_events_organized ?? 23;
+  const totalPlayersAcrossEvents = statsData?.total_players_reached ?? 1514;
+  const totalInstagramFollowers = statsData?.total_instagram_followers ?? "32K+";
+  const totalDiscordMembers = statsData?.total_discord_members ?? "3.3K+";
+  const totalMonthlyViews = statsData?.total_monthly_views ?? "4M+";
   return (
     <main className="min-h-screen bg-[#0A0B0C] text-[#F5F5F5]">
       <Navbar />
@@ -89,7 +109,7 @@ export default async function AboutPage() {
 
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/72 sm:text-lg">
             Lunaris Esports is a Moroccan esports organization built around
-            competition, structure, and long-term growth. Backed and operated by
+            competition, structure, and long term growth. Backed and operated by
             MetaRealm, Lunaris combines pro teams, community building, and
             strong execution to create one of the most ambitious gaming brands
             in Morocco.
@@ -134,7 +154,9 @@ export default async function AboutPage() {
               <p className="text-sm uppercase tracking-[0.2em] text-[#D5182A]">
                 Players Reached
               </p>
-              <p className="mt-3 text-4xl font-black uppercase">1.5K+</p>
+              <p className="mt-3 text-4xl font-black uppercase">
+                {totalPlayersAcrossEvents}+
+              </p>
               <p className="mt-2 text-sm text-white/65">
                 Participants across organized events.
               </p>
@@ -186,7 +208,7 @@ export default async function AboutPage() {
               <li>• Develop Moroccan esports talent and nurture emerging players.</li>
               <li>• Build stronger competitive rosters across major titles.</li>
               <li>• Grow Lunaris into one of the strongest gaming brands in Morocco.</li>
-              <li>• Create long-term value for communities, players, and partners.</li>
+              <li>• Create long term value for communities, players, and partners.</li>
             </ul>
           </div>
         </div>
@@ -230,7 +252,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="group border border-white/10 bg-[#0A0B0C] p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#D5182A]/40 hover:shadow-[0_0_24px_rgba(213,24,42,0.10)]">
-              <p className="text-5xl font-black text-white">13–34</p>
+              <p className="text-5xl font-black text-white">13-34</p>
               <p className="mt-3 text-lg font-bold text-white/85">
                 Core Audience Age
               </p>
@@ -239,15 +261,15 @@ export default async function AboutPage() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3 items-stretch">
             <div className="h-full border border-white/10 bg-[#0A0B0C] p-6 transition duration-300 hover:border-[#D5182A]/35">
-  <h3 className="text-2xl font-black uppercase">Competitive Side</h3>
-  <ul className="mt-5 space-y-3 text-sm leading-7 text-white/75">
-    <li>• Active competitive teams across multiple titles.</li>
-    <li>• Lunaris also operates with an academy approach for player development.</li>
-    <li>• Our male and female Valorant teams are originally academy teams built to grow step by step.</li>
-    <li>• They have their own coach, structured practice sessions, and support in learning the basics of competitive play.</li>
-    <li>• The goal is not only to compete, but to teach players how to improve and become professional over time.</li>
-  </ul>
-</div>
+              <h3 className="text-2xl font-black uppercase">Competitive Side</h3>
+              <ul className="mt-5 space-y-3 text-sm leading-7 text-white/75">
+                <li>• Active competitive teams across multiple titles.</li>
+                <li>• Lunaris also operates with an academy approach for player development.</li>
+                <li>• Our male and female Valorant teams are originally academy teams built to grow step by step.</li>
+                <li>• They have their own coach, structured practice sessions, and support in learning the basics of competitive play.</li>
+                <li>• The goal is not only to compete, but to teach players how to improve and become professional over time.</li>
+              </ul>
+            </div>
 
             <div className="h-full border border-white/10 bg-[#0A0B0C] p-6 transition duration-300 hover:border-[#D5182A]/35">
               <h3 className="text-2xl font-black uppercase">Community Side</h3>
@@ -263,7 +285,7 @@ export default async function AboutPage() {
               <h3 className="text-2xl font-black uppercase">Brand Value</h3>
               <ul className="mt-5 space-y-3 text-sm leading-7 text-white/75">
                 <li>• Combines esports credibility with strong youth appeal.</li>
-                <li>• Built for partnerships, activations, and long-term brand growth.</li>
+                <li>• Built for partnerships, activations, and long term brand growth.</li>
                 <li>• Strong fit for gaming, tech, lifestyle, and youth-focused brands.</li>
                 <li>• Designed to grow as a modern Moroccan esports organization.</li>
               </ul>
@@ -273,46 +295,86 @@ export default async function AboutPage() {
       </section>
 
       <section className="px-6 py-16 lg:px-12">
-  <div className="mx-auto max-w-7xl">
-    <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[#D5182A]">
-      Team & Leadership
-    </p>
-    <h2 className="text-4xl font-black uppercase">The People Behind Lunaris</h2>
-
-    <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-      {coreTeam.map((member) => (
-        <div
-          key={member.name}
-          className="group flex h-full flex-col border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#D5182A]/45 hover:bg-white/[0.05] hover:shadow-[0_0_26px_rgba(213,24,42,0.12)]"
-        >
-          <div className="relative mb-5 overflow-hidden border border-white/10">
-            <Image
-              src={member.image}
-              alt={member.name}
-              width={700}
-              height={700}
-              className="h-[260px] w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
-            />
-          </div>
-
-          <h3 className="text-2xl font-black uppercase leading-tight">
-            {member.name}
-          </h3>
-
-          <p className="mt-3 text-xs uppercase tracking-[0.22em] text-[#D5182A]">
-            {member.role}
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[#D5182A]">
+            Team & Leadership
           </p>
+          <h2 className="text-4xl font-black uppercase">The People Behind Lunaris</h2>
 
-          <ul className="mt-5 space-y-3 text-sm leading-7 text-white/75">
-            {member.points.map((point) => (
-              <li key={point}>• {point}</li>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {coreTeam.map((member) => (
+              <div
+                key={member.name}
+                className="group flex h-full flex-col border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#D5182A]/45 hover:bg-white/[0.05] hover:shadow-[0_0_26px_rgba(213,24,42,0.12)]"
+              >
+                <div className="relative mb-5 overflow-hidden border border-white/10">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    width={700}
+                    height={700}
+                    className="h-[260px] w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                <h3 className="text-2xl font-black uppercase leading-tight">
+                  {member.name}
+                </h3>
+
+                <p className="mt-3 text-xs uppercase tracking-[0.22em] text-[#D5182A]">
+                  {member.role}
+                </p>
+
+                <ul className="mt-5 space-y-3 text-sm leading-7 text-white/75">
+                  {member.points.map((point) => (
+                    <li key={point}>• {point}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
+
+      {partners.length > 0 && (
+        <section className="border-t border-white/10 py-14">
+          <div className="mx-auto max-w-7xl px-6 lg:px-12">
+            <div className="mb-8 text-center">
+              <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D5182A]">
+                trusted by
+              </p>
+              <h2 className="text-3xl font-black uppercase sm:text-4xl">
+                our partners
+              </h2>
+            </div>
+
+            <div className="relative overflow-hidden border border-white/10 bg-white/[0.02] py-6">
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#0A0B0C] to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#0A0B0C] to-transparent" />
+
+              <div className="flex w-max animate-[partners-marquee_30s_linear_infinite] items-center gap-12 px-6">
+                {marqueePartners.map((partner, index) => (
+                  <a
+                    key={`${partner.id}-${index}`}
+                    href={partner.website || "#"}
+                    target={partner.website ? "_blank" : undefined}
+                    rel={partner.website ? "noreferrer" : undefined}
+                    className="flex h-16 min-w-[140px] items-center justify-center opacity-70 transition duration-300 hover:opacity-100"
+                  >
+                    <Image
+                      src={partner.logo || "/images/logo/lunaris-logo.png"}
+                      alt={partner.name}
+                      width={180}
+                      height={80}
+                      className="max-h-14 w-auto object-contain"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <Footer />
     </main>

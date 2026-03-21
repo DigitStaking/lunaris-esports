@@ -121,10 +121,6 @@ function getPlacementBadge(placement: string | null) {
   return { icon, color };
 }
 
-const totalEventsOrganized = 23;
-const totalInstagramFollowers = "32K+";
-const totalDiscordMembers = "3.3K+";
-
 export default async function HomePage() {
   const supabase = await createServerSupabase();
 
@@ -157,7 +153,14 @@ export default async function HomePage() {
     .from("creators")
     .select("*")
     .order("created_at", { ascending: false });
-
+  const { data: statsData } = await supabase
+  .from("site_stats")
+  .select("*")
+  .limit(1)
+  .single();
+  const totalEventsOrganized = statsData?.total_events_organized ?? 23;
+  const totalInstagramFollowers = statsData?.total_instagram_followers ?? "32K+";
+  const totalDiscordMembers = statsData?.total_discord_members ?? "3.3K+";
   const teams = (teamsData ?? []) as Team[];
   const games = (gamesData ?? []) as Game[];
   const matches = (matchesData ?? []) as Match[];

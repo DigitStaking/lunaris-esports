@@ -31,20 +31,17 @@ export default async function PartnersPage() {
 
       <section className="border-b border-white/10 px-4 py-16 sm:px-6 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#D5182A] sm:text-sm">
-            Support
-          </p>
-
+        
           <h1 className="text-4xl font-black uppercase leading-[0.92] sm:text-6xl lg:text-7xl">
             Our Partners
           </h1>
 
           <div className="mt-8 max-w-4xl">
             <p className="text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
-              We Are Proud To Work With Brands That Believe In Gaming,
-              Competition, Community, And Youth Culture. Through Esports,
-              Content, And Activations, Lunaris Creates Meaningful Opportunities
-              For Partners To Connect With Moroccan Gamers.
+              We are proud to work with brands that believe in Gaming,
+              Competition, Community and Youth culture. Through Esports,
+              Content and Activations, Lunaris creates meaningful opportunities
+              for partners to connect with moroccan gamers.
             </p>
 
             <div className="mt-8">

@@ -53,6 +53,7 @@ export default function AdminPlayersPage() {
   const [teams, setTeams] = useState<Team[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
   const [editingPlayer, setEditingPlayer] = useState<Player | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [form, setForm] = useState<FormState>(initialForm);
@@ -173,16 +174,16 @@ export default function AdminPlayersPage() {
       }
 
       const payload = {
-  nickname: form.nickname,
-  country: form.country || null,
-  team_slug: form.teamSlug,
-  image: imageUrl,
-  twitter: form.twitter || null,
-  instagram: form.instagram || null,
-  twitch: form.twitch || null,
-  tiktok: form.tiktok || null,
-  role: form.role || null,
-};
+        nickname: form.nickname,
+        country: form.country || null,
+        team_slug: form.teamSlug,
+        image: imageUrl,
+        twitter: form.twitter || null,
+        instagram: form.instagram || null,
+        twitch: form.twitch || null,
+        tiktok: form.tiktok || null,
+        role: form.role || null,
+      };
 
       if (editingPlayer) {
         const { error: updateError } = await supabase
@@ -205,6 +206,36 @@ export default function AdminPlayersPage() {
       setError(err.message || "Failed to save player.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleDelete(player: Player) {
+    const confirmed = window.confirm(
+      `Delete ${player.nickname}? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setDeletingId(player.id);
+    setError("");
+
+    try {
+      const { error: deleteError } = await supabase
+        .from("players")
+        .delete()
+        .eq("id", player.id);
+
+      if (deleteError) throw new Error(deleteError.message);
+
+      if (editingPlayer?.id === player.id) {
+        cancelEdit();
+      }
+
+      await loadData();
+    } catch (err: any) {
+      setError(err.message || "Failed to delete player.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -272,40 +303,40 @@ export default function AdminPlayersPage() {
               </div>
 
               <div className="grid gap-5 md:grid-cols-3">
-  <select
-    value={form.teamSlug}
-    onChange={(e) =>
-      setForm((prev) => ({ ...prev, teamSlug: e.target.value }))
-    }
-    className="w-full border border-white/10 bg-black px-4 py-4 text-white outline-none"
-    required
-  >
-    <option value="">select team</option>
-    {teams.map((team) => (
-      <option key={team.id} value={team.slug}>
-        {team.name}
-      </option>
-    ))}
-  </select>
+                <select
+                  value={form.teamSlug}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, teamSlug: e.target.value }))
+                  }
+                  className="w-full border border-white/10 bg-black px-4 py-4 text-white outline-none"
+                  required
+                >
+                  <option value="">select team</option>
+                  {teams.map((team) => (
+                    <option key={team.id} value={team.slug}>
+                      {team.name}
+                    </option>
+                  ))}
+                </select>
 
-  <input
-    type="text"
-    placeholder="role (player, coach, manager...)"
-    value={form.role}
-    onChange={(e) =>
-      setForm((prev) => ({ ...prev, role: e.target.value }))
-    }
-    className="w-full border border-white/10 bg-black px-4 py-4 text-white outline-none"
-    required
-  />
+                <input
+                  type="text"
+                  placeholder="role (player, coach, manager...)"
+                  value={form.role}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, role: e.target.value }))
+                  }
+                  className="w-full border border-white/10 bg-black px-4 py-4 text-white outline-none"
+                  required
+                />
 
-  <input
-    type="file"
-    accept="image/*"
-    onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-    className="w-full border border-white/10 bg-black px-4 py-4 text-white outline-none file:mr-4 file:border-0 file:bg-[#D5182A] file:px-4 file:py-2 file:text-xs file:font-bold file:uppercase file:tracking-[0.15em] file:text-white"
-  />
-</div>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                  className="w-full border border-white/10 bg-black px-4 py-4 text-white outline-none file:mr-4 file:border-0 file:bg-[#D5182A] file:px-4 file:py-2 file:text-xs file:font-bold file:uppercase file:tracking-[0.15em] file:text-white"
+                />
+              </div>
 
               <div className="grid gap-5 md:grid-cols-2">
                 <input
@@ -431,7 +462,7 @@ export default function AdminPlayersPage() {
                     {player.tiktok ? <p>tiktok</p> : null}
                   </div>
 
-                  <div className="mt-5 flex gap-3">
+                  <div className="mt-5 flex flex-wrap gap-3">
                     <button
                       type="button"
                       onClick={() => startEdit(player)}
@@ -446,6 +477,15 @@ export default function AdminPlayersPage() {
                     >
                       View Team
                     </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(player)}
+                      disabled={deletingId === player.id}
+                      className="border border-red-500/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                    >
+                      {deletingId === player.id ? "Deleting..." : "Delete"}
+                    </button>
                   </div>
                 </div>
               ))}
