@@ -14,6 +14,7 @@ type Team = {
   game_slug: string | null;
   description: string | null;
   image: string | null;
+  sort_order: number | null;
 };
 
 type Game = {
@@ -27,6 +28,7 @@ export default function AdminTeamsPage() {
   const [teams, setTeams] = useState<Team[]>([]);
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(false);
+  const [movingId, setMovingId] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const supabase = useMemo(() => createBrowserSupabase(), []);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -44,6 +46,7 @@ export default function AdminTeamsPage() {
     const { data: teamsData } = await supabase
       .from("teams")
       .select("*")
+      .order("sort_order", { ascending: true })
       .order("id", { ascending: true });
 
     const { data: gamesData } = await supabase
@@ -51,12 +54,12 @@ export default function AdminTeamsPage() {
       .select("*")
       .order("id", { ascending: true });
 
-    setTeams(teamsData ?? []);
-    setGames(gamesData ?? []);
+    setTeams((teamsData ?? []) as Team[]);
+    setGames((gamesData ?? []) as Game[]);
   }
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, []);
 
   function resetForm() {
@@ -117,6 +120,11 @@ export default function AdminTeamsPage() {
 
         setMessage("team updated successfully");
       } else {
+        const nextSortOrder =
+          teams.length > 0
+            ? Math.max(...teams.map((team) => team.sort_order ?? 0)) + 1
+            : 1;
+
         const { error } = await supabase.from("teams").insert({
           name,
           slug,
@@ -124,6 +132,7 @@ export default function AdminTeamsPage() {
           game: selectedGame?.name ?? gameSlug,
           description,
           image: imageUrl,
+          sort_order: nextSortOrder,
         });
 
         if (error) throw new Error(error.message);
@@ -166,6 +175,54 @@ export default function AdminTeamsPage() {
       } else {
         setMessage("failed to delete team");
       }
+    }
+  }
+
+  async function moveTeam(id: number, direction: "up" | "down") {
+    setMovingId(id);
+    setMessage("");
+
+    try {
+      const ordered = [...teams].sort(
+        (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)
+      );
+
+      const currentIndex = ordered.findIndex((item) => item.id === id);
+      if (currentIndex === -1) return;
+
+      const swapIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+      if (swapIndex < 0 || swapIndex >= ordered.length) return;
+
+      const currentItem = ordered[currentIndex];
+      const swapItem = ordered[swapIndex];
+
+      const currentSort = currentItem.sort_order ?? currentItem.id;
+      const swapSort = swapItem.sort_order ?? swapItem.id;
+
+      const { error: firstError } = await supabase
+        .from("teams")
+        .update({ sort_order: swapSort })
+        .eq("id", currentItem.id);
+
+      if (firstError) throw new Error(firstError.message);
+
+      const { error: secondError } = await supabase
+        .from("teams")
+        .update({ sort_order: currentSort })
+        .eq("id", swapItem.id);
+
+      if (secondError) throw new Error(secondError.message);
+
+      await loadData();
+    } catch (error: unknown) {
+      console.error(error);
+      if (error instanceof Error) {
+        setMessage(`failed to move: ${error.message}`);
+      } else {
+        setMessage("failed to move team");
+      }
+    } finally {
+      setMovingId(null);
     }
   }
 
@@ -277,7 +334,7 @@ export default function AdminTeamsPage() {
         </form>
 
         <div className="space-y-4">
-          {teams.map((team) => (
+          {teams.map((team, index) => (
             <div
               key={team.id}
               className="flex flex-col gap-4 border border-white/10 bg-white/[0.03] p-5 md:flex-row md:items-center md:justify-between"
@@ -294,10 +351,31 @@ export default function AdminTeamsPage() {
                   <p className="mt-1 text-sm text-white/65">
                     {team.game} • {team.slug}
                   </p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.18em] text-white/35">
+                    position: {index + 1}
+                  </p>
                 </div>
               </div>
 
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => moveTeam(team.id, "up")}
+                  disabled={movingId === team.id || index === 0}
+                  className="border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/80 transition hover:border-white/50 disabled:opacity-30"
+                >
+                  up
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => moveTeam(team.id, "down")}
+                  disabled={movingId === team.id || index === teams.length - 1}
+                  className="border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/80 transition hover:border-white/50 disabled:opacity-30"
+                >
+                  down
+                </button>
+
                 <button
                   type="button"
                   onClick={() => startEdit(team)}

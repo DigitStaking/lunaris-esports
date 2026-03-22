@@ -37,12 +37,12 @@ export default async function CreatorsPage() {
   const { data } = await supabase
     .from("creators")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("sort_order", { ascending: true });
 
   const { data: partnersData } = await supabase
     .from("partners")
     .select("*")
-    .order("id", { ascending: true });
+    .order("sort_order", { ascending: true });
 
   const creators = (data ?? []) as Creator[];
     const partners = (partnersData ?? []) as Partner[];

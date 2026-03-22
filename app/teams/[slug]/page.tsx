@@ -181,7 +181,7 @@ export default async function TeamDetailsPage({ params }: Props) {
             </h1>
 
             <p className="mt-6 max-w-3xl text-base leading-8 text-white/72 sm:text-lg">
-              {team.description || `meet the players of our ${team.name} squad.`}
+              {team.description || `Meet the ${team.name} roster.`}
             </p>
 
             {hasAchievements ? (

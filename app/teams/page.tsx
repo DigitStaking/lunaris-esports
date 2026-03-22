@@ -51,7 +51,7 @@ export default async function TeamsPage() {
   const { data: teamsData } = await supabase
     .from("teams")
     .select("*")
-    .order("id", { ascending: true });
+    .order("sort_order", { ascending: true });
 
   const { data: playersData } = await supabase
     .from("players")

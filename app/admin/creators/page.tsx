@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { createBrowserSupabase } from "@/lib/supabase-browser";
+
 type Creator = {
   id: number;
   name: string;
@@ -21,6 +22,7 @@ type Creator = {
   facebook: string | null;
   x: string | null;
   created_at: string | null;
+  sort_order: number | null;
 };
 
 function makeSlug(value: string) {
@@ -37,8 +39,9 @@ export default function AdminCreatorsPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
-const supabase = useMemo(() => createBrowserSupabase(), []);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [movingId, setMovingId] = useState<number | null>(null);
+  const supabase = useMemo(() => createBrowserSupabase(), []);
 
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
@@ -60,13 +63,14 @@ const supabase = useMemo(() => createBrowserSupabase(), []);
     const { data } = await supabase
       .from("creators")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("sort_order", { ascending: true })
+      .order("id", { ascending: true });
 
     setCreators(data ?? []);
   }
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, []);
 
   function resetForm() {
@@ -161,6 +165,11 @@ const supabase = useMemo(() => createBrowserSupabase(), []);
 
         setMessage("creator updated successfully");
       } else {
+        const nextSortOrder =
+          creators.length > 0
+            ? Math.max(...creators.map((c) => c.sort_order ?? 0)) + 1
+            : 1;
+
         const { error } = await supabase.from("creators").insert({
           name,
           slug,
@@ -176,6 +185,7 @@ const supabase = useMemo(() => createBrowserSupabase(), []);
           kick: kick || null,
           facebook: facebook || null,
           x: x || null,
+          sort_order: nextSortOrder,
         });
 
         if (error) throw new Error(error.message);
@@ -208,6 +218,50 @@ const supabase = useMemo(() => createBrowserSupabase(), []);
     } catch (error: unknown) {
       console.error(error);
       setMessage(error instanceof Error ? `failed: ${error.message}` : "failed to delete creator");
+    }
+  }
+
+  async function moveCreator(id: number, direction: "up" | "down") {
+    setMovingId(id);
+    setMessage("");
+
+    try {
+      const ordered = [...creators].sort(
+        (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)
+      );
+
+      const currentIndex = ordered.findIndex((item) => item.id === id);
+      if (currentIndex === -1) return;
+
+      const swapIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+      if (swapIndex < 0 || swapIndex >= ordered.length) return;
+
+      const currentItem = ordered[currentIndex];
+      const swapItem = ordered[swapIndex];
+
+      const currentSort = currentItem.sort_order ?? currentItem.id;
+      const swapSort = swapItem.sort_order ?? swapItem.id;
+
+      const { error: firstError } = await supabase
+        .from("creators")
+        .update({ sort_order: swapSort })
+        .eq("id", currentItem.id);
+
+      if (firstError) throw new Error(firstError.message);
+
+      const { error: secondError } = await supabase
+        .from("creators")
+        .update({ sort_order: currentSort })
+        .eq("id", swapItem.id);
+
+      if (secondError) throw new Error(secondError.message);
+
+      await loadData();
+    } catch (error: unknown) {
+      console.error(error);
+      setMessage(error instanceof Error ? `failed: ${error.message}` : "failed to move creator");
+    } finally {
+      setMovingId(null);
     }
   }
 
@@ -388,7 +442,7 @@ const supabase = useMemo(() => createBrowserSupabase(), []);
 
         <div className="space-y-4">
           {filteredCreators.length ? (
-            filteredCreators.map((item) => (
+            filteredCreators.map((item, index) => (
               <div
                 key={item.id}
                 className="flex flex-col gap-4 border border-white/10 bg-white/[0.03] p-5 md:flex-row md:items-center md:justify-between"
@@ -398,9 +452,30 @@ const supabase = useMemo(() => createBrowserSupabase(), []);
                   <p className="mt-1 text-sm text-white/65">
                     {item.role || "creator"} • {item.platform || "-"} • {item.followers || "-"}
                   </p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.18em] text-white/35">
+                    position: {index + 1}
+                  </p>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => moveCreator(item.id, "up")}
+                    disabled={movingId === item.id || index === 0}
+                    className="border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/80 transition hover:border-white/50 disabled:opacity-30"
+                  >
+                    up
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => moveCreator(item.id, "down")}
+                    disabled={movingId === item.id || index === filteredCreators.length - 1}
+                    className="border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/80 transition hover:border-white/50 disabled:opacity-30"
+                  >
+                    down
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => startEdit(item)}

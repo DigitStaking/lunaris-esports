@@ -127,7 +127,7 @@ export default async function HomePage() {
   const { data: teamsData } = await supabase
     .from("teams")
     .select("*")
-    .order("id", { ascending: true });
+    .order("sort_order", { ascending: true });
 
   const { data: gamesData } = await supabase
     .from("games")
@@ -151,8 +151,8 @@ export default async function HomePage() {
 
   const { data: creatorsData } = await supabase
     .from("creators")
-    .select("*")
-    .order("created_at", { ascending: false });
+  .select("*")
+  .order("sort_order", { ascending: true });
   const { data: statsData } = await supabase
   .from("site_stats")
   .select("*")
@@ -769,7 +769,7 @@ export default async function HomePage() {
             </h2>
 
             <p className="mt-5 max-w-md text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
-              Meet The Brands That Support Lunaris Through Esports,
+              Meet the brands that support Lunaris through Esports,
               Community Growth, Creator Activations, And Gaming Culture.
             </p>
 
