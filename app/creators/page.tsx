@@ -40,9 +40,9 @@ export default async function CreatorsPage() {
     .order("sort_order", { ascending: true });
 
   const { data: partnersData } = await supabase
-    .from("partners")
-    .select("*")
-    .order("sort_order", { ascending: true });
+  .from("partners")
+  .select("*")
+  .order("order_index", { ascending: true });
 
   const creators = (data ?? []) as Creator[];
     const partners = (partnersData ?? []) as Partner[];
@@ -214,45 +214,48 @@ export default async function CreatorsPage() {
           </div>
         </div>
       </section>
-            {partners.length > 0 && (
-              <section className="border-t border-white/10 py-14">
-                <div className="mx-auto max-w-7xl px-6 lg:px-12">
-                  <div className="mb-8 text-center">
-                    <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D5182A]">
-                      trusted by
-                    </p>
-                    <h2 className="text-3xl font-black uppercase sm:text-4xl">
-                      our partners
-                    </h2>
-                  </div>
-            
-                  <div className="relative overflow-hidden border border-white/10 bg-white/[0.02] py-6">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#0A0B0C] to-transparent" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#0A0B0C] to-transparent" />
-            
-                    <div className="flex w-max animate-[partners-marquee_30s_linear_infinite] items-center gap-12 px-6">
-                      {marqueePartners.map((partner, index) => (
-                        <a
-                          key={`${partner.id}-${index}`}
-                          href={partner.website || "#"}
-                          target={partner.website ? "_blank" : undefined}
-                          rel={partner.website ? "noreferrer" : undefined}
-                          className="flex h-16 min-w-[140px] items-center justify-center opacity-70 transition duration-300 hover:opacity-100"
-                        >
-                          <Image
-                            src={partner.logo || "/images/logo/lunaris-logo.png"}
-                            alt={partner.name}
-                            width={180}
-                            height={80}
-                            className="max-h-14 w-auto object-contain"
-                          />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </section>
-            )}
+            {/* partners section */}
+{partners.length > 0 && (
+  <section className="border-t border-white/10 py-16">
+    <div className="mx-auto max-w-7xl px-6 lg:px-12">
+
+      <div className="mb-10 text-center">
+        <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#D5182A]">
+          trusted by
+        </p>
+        <h2 className="text-3xl font-black uppercase sm:text-4xl">
+          our partners
+        </h2>
+      </div>
+
+      <div className="relative overflow-hidden border border-white/10 bg-white/[0.02] py-8">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#0A0B0C] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#0A0B0C] to-transparent" />
+
+        <div className="flex w-max animate-[partners-marquee_30s_linear_infinite] items-center gap-16 px-8">
+          {marqueePartners.map((partner, index) => (
+            <a
+              key={`${partner.id}-${index}`}
+              href={partner.website || "#"}
+              target={partner.website ? "_blank" : undefined}
+              rel={partner.website ? "noreferrer" : undefined}
+              className="flex h-16 min-w-[150px] items-center justify-center opacity-70 transition duration-300 hover:opacity-100"
+            >
+              <Image
+                src={partner.logo || "/images/logo/lunaris-logo.png"}
+                alt={partner.name}
+                width={180}
+                height={80}
+                className="max-h-14 w-auto object-contain"
+              />
+            </a>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </section>
+)}
       <Footer />
     </main>
   );
