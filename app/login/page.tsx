@@ -30,7 +30,7 @@ export default function AdminLoginPage() {
     }
 
     router.replace("/admin");
-router.refresh();
+    router.refresh();
   }
 
   return (

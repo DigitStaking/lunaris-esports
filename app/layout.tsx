@@ -12,10 +12,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
+  metadataBase: new URL("https://lunarisesports.com"),
+
   title: "Lunaris Esports | Competitive Gaming Team",
   description:
     "Official website of Lunaris Esports. Discover our teams, matches, creators, and achievements.",
+
   openGraph: {
     title: "Lunaris Esports",
     description:
@@ -32,6 +35,7 @@ export const metadata = {
     ],
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
     title: "Lunaris Esports",
