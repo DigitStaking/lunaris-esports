@@ -18,7 +18,7 @@ const coreTeam = [
   {
     name: "Oussama Hasnany",
     role: "Co-Founder & COO",
-    image: "/images/about/oussama.jpg",
+    image: "/images/about/oussamaa.jpg",
     points: [
       "Founder of Ostora Studio.",
       "Organized 10+ esports tournaments and online events.",
