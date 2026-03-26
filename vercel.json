@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "https://www.lunarisesports.com/:path*",
+      "destination": "https://lunarisesports.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "http://lunarisesports.com/:path*",
+      "destination": "https://lunarisesports.com/:path*",
+      "permanent": true
+    }
+  ]
+}
