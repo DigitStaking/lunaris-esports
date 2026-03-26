@@ -3,7 +3,13 @@ import { Facebook, Instagram, Twitch, Youtube } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { createServerSupabase } from "@/lib/supabase-server";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Lunaris Content Creators | Gaming Influencers Morocco",
+  description:
+    "Meet Lunaris Esports content creators and gaming influencers from Morocco.",
+};
 type Creator = {
   id: number;
   slug: string | null;

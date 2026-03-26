@@ -3,7 +3,13 @@ import Link from "next/link";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { createServerSupabase } from "@/lib/supabase-server";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Lunaris Esports Teams | Valorant, Free Fire, FC26...",
+  description:
+    "Discover the competitive teams of Lunaris Esports including Valorant, Free Fire, and FC26 players.",
+};
 type Team = {
   id: number;
   name: string;

@@ -2,7 +2,13 @@ import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { createServerSupabase } from "@/lib/supabase-server";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Lunaris Esports Achievements | Tournament Results",
+  description:
+    "Explore Lunaris Esports tournament achievements and results across multiple games.",
+};
 type Team = {
   id: number;
   name: string;

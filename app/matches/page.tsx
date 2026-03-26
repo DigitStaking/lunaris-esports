@@ -3,7 +3,13 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import MatchesClient from "@/components/matches-client";
 import { createServerSupabase } from "@/lib/supabase-server";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Lunaris Esports Matches | Upcoming and Past Games",
+  description:
+    "Follow Lunaris Esports matches, tournaments, and competitive results.",
+};
 type Team = {
   id: number;
   name: string;
