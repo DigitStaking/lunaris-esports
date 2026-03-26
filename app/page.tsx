@@ -185,7 +185,31 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen bg-[#070809] text-[#F5F5F5]">
       <Navbar />
-
+      <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SportsTeam",
+          name: "Lunaris Esports",
+          url: "https://lunarisesports.com",
+          logo: "https://lunarisesports.com/icon.png",
+          description:
+            "Lunaris Esports is a Moroccan competitive gaming organization with teams, creators, tournaments, and esports community growth.",
+          sameAs: [
+            "https://www.instagram.com/lunaris.esports",
+            "https://x.com/Lunaris_Esports",
+            "https://www.youtube.com/@LUNARIS.Esport",
+            "https://discord.com/invite/lunaris-esports"
+          ],
+          sport: "Esports",
+          location: {
+            "@type": "Place",
+            name: "Morocco"
+          }
+        }),
+      }}
+    />
       <section className="relative min-h-[90vh] overflow-hidden border-b border-white/10">
         <video
           autoPlay

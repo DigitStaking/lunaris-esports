@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lunarisesports.com"),
-
-  title: "Lunaris Esports | Competitive Gaming Team",
+  title: {
+    default: "Lunaris Esports | Moroccan Competitive Gaming Team",
+    template: "%s | Lunaris Esports",
+  },
   description:
     "Official website of Lunaris Esports. Discover our teams, matches, creators, and achievements.",
-
   openGraph: {
     title: "Lunaris Esports",
     description:
@@ -35,7 +24,6 @@ export const metadata: Metadata = {
     ],
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "Lunaris Esports",
@@ -44,19 +32,3 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
-}
