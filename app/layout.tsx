@@ -1,3 +1,4 @@
+import "./globals.css"; // IMPORTANT: loads Tailwind + global styles
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Lunaris Esports",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png", // better to include extension
         width: 1200,
         height: 630,
         alt: "Lunaris Esports",
@@ -29,9 +30,10 @@ export const metadata: Metadata = {
     title: "Lunaris Esports",
     description:
       "Official website of Lunaris Esports. Discover our teams, matches, creators, and achievements.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 };
+
 export default function RootLayout({
   children,
 }: {
