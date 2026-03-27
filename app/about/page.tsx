@@ -29,7 +29,7 @@ const coreTeam = [
   {
     name: "Harit Ahmouch",
     role: "Community Manager",
-    image: "/images/about/haritt.jpg",
+    image: "/images/about/harittt.jpg",
     points: [
       "Content creator since 2012.",
       "Active in esports and tournament organization since 2018.",
